@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic-settings>=2.4
+httpx>=0.27
+psycopg[binary]>=3.2
+pytest>=8.0,<9  # pytest 9.x crashes on Python 3.10 (NodeId._str_cache)
+tzdata>=2024.1  # timezone data for Windows (Asia/Karachi)
+cryptography>=42      # encrypts phone numbers at rest (app/crypto.py)

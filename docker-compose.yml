@@ -1,0 +1,44 @@
+# Production-style stack. Secrets come from .env (never committed); see .env.example.
+# Ports are bound to 127.0.0.1: put a TLS reverse proxy (e.g. Caddy) in front of the API, and reach
+# n8n's editor through an SSH tunnel or the proxy with authentication, never directly from the internet.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bijli
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: bijli
+    volumes: [pgdata:/var/lib/postgresql/data]
+    # No ports: only the api container can reach the database.
+    restart: unless-stopped
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://bijli:${POSTGRES_PASSWORD}@db:5432/bijli
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [db]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  n8n:
+    # Pin this to a specific version (see hub.docker.com/r/n8nio/n8n/tags) instead of "latest",
+    # so an upstream release can't change your scheduler without you noticing.
+    image: n8nio/n8n:${N8N_VERSION:-latest}
+    environment:
+      GENERIC_TIMEZONE: Asia/Karachi
+      TZ: Asia/Karachi
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8ndata:/home/node/.n8n]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  n8ndata:

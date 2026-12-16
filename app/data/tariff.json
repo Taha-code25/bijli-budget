@@ -1,0 +1,26 @@
+{
+  "_note": "Approximate KE residential base energy rates (Rs/unit), excluding fixed charges, FCA, taxes. VERIFY against the latest NEPRA/KE schedule before showing money figures to users. Values marked placeholder are guesses.",
+  "protected_limit": 200,
+  "protected_months_to_regain": 6,
+  "protected": {
+    "mode": "telescopic",
+    "slabs": [
+      {"upto": 100, "rate": 10.54},
+      {"upto": 200, "rate": 13.01}
+    ]
+  },
+  "unprotected": {
+    "mode": "flat",
+    "_mode_note": "flat = the rate of the slab you land in applies to ALL units (how non-protected billing is usually described). Switch to telescopic if that changes.",
+    "slabs": [
+      {"upto": 100, "rate": 22.44, "placeholder": true},
+      {"upto": 200, "rate": 28.91, "placeholder": true},
+      {"upto": 300, "rate": 33.10, "placeholder": true},
+      {"upto": 400, "rate": 36.46},
+      {"upto": 500, "rate": 38.95, "placeholder": true},
+      {"upto": 600, "rate": 40.22},
+      {"upto": 700, "rate": 41.85},
+      {"upto": null, "rate": 47.20}
+    ]
+  }
+}
